@@ -53,7 +53,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, provide } from 'vue'
+import { ref, onMounted, onUnmounted, provide } from 'vue'
 import { userStateApi } from './api'
 
 const userState = ref(null)
@@ -64,6 +64,7 @@ const toast = ref({
 })
 
 let toastTimer = null
+let refreshInterval = null
 
 const showToast = (message, type = 'success') => {
   if (toastTimer) {
@@ -96,6 +97,16 @@ const fetchUserState = async () => {
 
 onMounted(() => {
   fetchUserState()
+  
+  refreshInterval = setInterval(() => {
+    fetchUserState()
+  }, 30000)
+})
+
+onUnmounted(() => {
+  if (refreshInterval) {
+    clearInterval(refreshInterval)
+  }
 })
 </script>
 
