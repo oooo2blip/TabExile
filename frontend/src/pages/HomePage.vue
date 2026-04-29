@@ -84,7 +84,7 @@
 
 <script setup>
 import { ref, onMounted, onUnmounted, inject } from 'vue'
-import { contentApi, userStateApi } from './api'
+import { contentApi, userStateApi } from '../api'
 
 const showToast = inject('showToast')
 
