@@ -103,10 +103,6 @@ public class ContentService {
                 .exileType(type)
                 .build();
         
-        if (content.getKeepCount() > 0) {
-            userStateService.reduceBurdenScore(content.getKeepCount() * appProperties.getBurdenPerKeep());
-        }
-        
         return record;
     }
     
