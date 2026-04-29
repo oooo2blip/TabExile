@@ -20,4 +20,6 @@ public class ContentResponse {
     private LocalDateTime expireAt;
     private Integer keepCount;
     private Long remainingSeconds;
+    private Boolean isFinalKeep;
+    private Double valueScore;
 }

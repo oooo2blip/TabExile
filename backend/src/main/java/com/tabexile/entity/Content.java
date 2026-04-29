@@ -35,6 +35,14 @@ public class Content {
     @Column(nullable = false)
     private Integer keepCount;
     
+    @Column(nullable = false)
+    @Builder.Default
+    private Boolean isFinalKeep = false;
+    
+    @Column(nullable = false)
+    @Builder.Default
+    private Double valueScore = 100.0;
+    
     @PrePersist
     public void prePersist() {
         if (status == null) {
@@ -45,6 +53,12 @@ public class Content {
         }
         if (keepCount == null) {
             keepCount = 0;
+        }
+        if (isFinalKeep == null) {
+            isFinalKeep = false;
+        }
+        if (valueScore == null) {
+            valueScore = 100.0;
         }
     }
     

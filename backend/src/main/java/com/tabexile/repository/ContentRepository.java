@@ -16,4 +16,10 @@ public interface ContentRepository extends JpaRepository<Content, Long> {
     List<Content> findByStatusAndExpireAtBeforeOrderByExpireAtAsc(ContentStatus status, LocalDateTime expireAt);
     
     List<Content> findByStatusOrderByExpireAtAsc(ContentStatus status);
+    
+    long countByStatus(ContentStatus status);
+    
+    long countByStatusAndIsFinalKeepTrue(ContentStatus status);
+    
+    List<Content> findByStatusAndIsFinalKeepFalseOrderByExpireAtAsc(ContentStatus status);
 }
