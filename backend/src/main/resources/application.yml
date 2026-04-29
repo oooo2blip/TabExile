@@ -1,0 +1,27 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: tab-exile
+  
+  datasource:
+    url: jdbc:sqlite:data/tabexile.db
+    driver-class-name: org.sqlite.JDBC
+    username: admin
+    password: admin
+  
+  jpa:
+    database-platform: org.hibernate.community.dialect.SQLiteDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+app:
+  default-expire-hours: 48
+  keep-extend-hours: 24
+  max-burden-score: 100
+  burden-per-keep: 10
