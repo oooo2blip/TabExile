@@ -21,6 +21,9 @@
   --gold-color: #f59e0b;
   --faded-opacity: 0.6;
   --low-value-opacity: 0.4;
+  --transition-duration: 0.2s;
+  --animation-duration: 0.8s;
+  --slowdown-factor: 1;
 }
 
 body {
@@ -43,7 +46,7 @@ body {
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
-  transition: all var(--animation-duration, 0.2s) ease;
+  transition: all calc(0.2s * var(--slowdown-factor, 1)) ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -113,7 +116,7 @@ body {
   border: 1px solid var(--border-color);
   padding: 20px;
   margin-bottom: 16px;
-  transition: all var(--animation-duration, 0.3s) ease;
+  transition: all calc(0.3s * var(--slowdown-factor, 1)) ease;
 }
 
 .card:hover {
@@ -149,7 +152,7 @@ body {
   border: 1px solid var(--border-color);
   border-radius: 8px;
   font-size: 14px;
-  transition: border-color var(--animation-duration, 0.2s) ease;
+  transition: border-color calc(0.2s * var(--slowdown-factor, 1)) ease;
 }
 
 .form-input:focus {
@@ -187,7 +190,7 @@ body {
   text-decoration: none;
   color: var(--text-secondary);
   font-weight: 500;
-  transition: all var(--animation-duration, 0.2s) ease;
+  transition: all calc(0.2s * var(--slowdown-factor, 1)) ease;
 }
 
 .nav-link:hover {
@@ -242,7 +245,7 @@ body {
 .burden-fill {
   height: 100%;
   background-color: var(--success-color);
-  transition: all var(--animation-duration, 0.3s) ease;
+  transition: all calc(0.3s * var(--slowdown-factor, 1)) ease;
 }
 
 .burden-fill.warning {
@@ -288,7 +291,7 @@ body {
 
 .countdown.urgent {
   color: var(--danger-color);
-  animation: pulse 1s ease-in-out infinite;
+  animation: pulse calc(1s * var(--slowdown-factor, 1)) ease-in-out infinite;
 }
 
 @keyframes pulse {
@@ -320,7 +323,7 @@ body {
 }
 
 .content-item {
-  transition: all var(--animation-duration, 0.3s) ease;
+  transition: all calc(0.3s * var(--slowdown-factor, 1)) ease;
 }
 
 .content-item:hover {
@@ -341,7 +344,7 @@ body {
 }
 
 .content-item.is-removing {
-  animation: fadeOut var(--animation-duration, 0.5s) ease forwards;
+  animation: fadeOut calc(0.5s * var(--slowdown-factor, 1)) ease forwards;
 }
 
 @keyframes fadeOut {
@@ -364,7 +367,7 @@ body {
 
 .value-score-fill {
   height: 100%;
-  transition: all var(--animation-duration, 0.3s) ease;
+  transition: all calc(0.3s * var(--slowdown-factor, 1)) ease;
 }
 
 .value-score-fill.high {
@@ -452,7 +455,7 @@ body {
   border: 2px solid transparent;
   border-top-color: currentColor;
   border-radius: 50%;
-  animation: spin var(--animation-duration, 0.8s) linear infinite;
+  animation: spin calc(0.8s * var(--slowdown-factor, 1)) linear infinite;
 }
 
 @keyframes spin {
@@ -468,7 +471,7 @@ body {
   font-size: 14px;
   box-shadow: var(--shadow-md);
   z-index: 1000;
-  animation: slideIn var(--animation-duration, 0.3s) ease;
+  animation: slideIn calc(0.3s * var(--slowdown-factor, 1)) ease;
 }
 
 .toast.success {
@@ -515,7 +518,7 @@ body {
   align-items: center;
   justify-content: center;
   z-index: 999;
-  animation: fadeIn var(--animation-duration, 0.3s) ease;
+  animation: fadeIn calc(0.3s * var(--slowdown-factor, 1)) ease;
 }
 
 @keyframes fadeIn {
@@ -531,7 +534,7 @@ body {
   width: 90%;
   max-height: 80vh;
   overflow-y: auto;
-  animation: slideUp var(--animation-duration, 0.3s) ease;
+  animation: slideUp calc(0.3s * var(--slowdown-factor, 1)) ease;
 }
 
 @keyframes slideUp {
@@ -573,7 +576,7 @@ body {
   border-radius: 8px;
   margin-bottom: 8px;
   cursor: pointer;
-  transition: all var(--animation-duration, 0.2s) ease;
+  transition: all calc(0.2s * var(--slowdown-factor, 1)) ease;
 }
 
 .checkbox-item:hover {
@@ -610,7 +613,7 @@ body {
 
 .fade-enter-active,
 .fade-leave-active {
-  transition: opacity var(--animation-duration, 0.3s) ease;
+  transition: opacity calc(0.3s * var(--slowdown-factor, 1)) ease;
 }
 
 .fade-enter-from,

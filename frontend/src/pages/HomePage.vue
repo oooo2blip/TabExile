@@ -590,7 +590,7 @@ onUnmounted(() => {
 
 <style scoped>
 .home-page {
-  transition: all var(--animation-duration, 0.3s) ease;
+  transition: all calc(0.3s * var(--slowdown-factor, 1)) ease;
 }
 
 .content-header {
@@ -618,7 +618,7 @@ onUnmounted(() => {
 
 .list-enter-active,
 .list-leave-active {
-  transition: all var(--animation-duration, 0.5s) ease;
+  transition: all calc(0.5s * var(--slowdown-factor, 1)) ease;
 }
 
 .list-enter-from {
@@ -632,7 +632,7 @@ onUnmounted(() => {
 }
 
 .list-move {
-  transition: transform var(--animation-duration, 0.5s) ease;
+  transition: transform calc(0.5s * var(--slowdown-factor, 1)) ease;
 }
 
 .checkbox-item input[type="radio"] {
