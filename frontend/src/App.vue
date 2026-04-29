@@ -89,13 +89,20 @@ const burdenLevel = computed(() => {
 const appStyle = computed(() => {
   if (!userState.value) return {}
   const pct = userState.value.percentage
+  
   const darkness = Math.min(0.4, pct / 250)
-  const animationSlowdown = 1 + pct / 100
+  
+  const slowdownFactor = 1 + Math.pow(pct / 100, 1.5) * 3
+  
+  const baseTransition = 0.2
+  const baseAnimation = 0.8
   
   return {
     '--burden-darkness': darkness,
-    '--animation-duration-multiplier': animationSlowdown,
-    '--action-delay': `${Math.min(800, pct * 5)}ms`
+    '--slowdown-factor': slowdownFactor,
+    '--transition-duration': `${baseTransition * slowdownFactor}s`,
+    '--animation-duration': `${baseAnimation * slowdownFactor}s`,
+    '--action-delay': `${Math.min(1200, pct * 8)}ms`
   }
 })
 
@@ -149,8 +156,8 @@ onUnmounted(() => {
 .app {
   min-height: 100vh;
   padding-bottom: 40px;
-  transition: filter var(--transition-duration, 0.3s) ease,
-              background-color var(--transition-duration, 0.3s) ease;
+  transition: filter var(--transition-duration, 0.2s) ease,
+              background-color var(--transition-duration, 0.2s) ease;
 }
 
 .app.burden-level-1 {
