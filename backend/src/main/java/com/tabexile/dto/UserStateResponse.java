@@ -14,4 +14,9 @@ public class UserStateResponse {
     private Integer maxBurdenScore;
     private boolean isOverThreshold;
     private double percentage;
+    private boolean needsForceDecision;
+    private Integer activeContentCount;
+    private Integer finalKeepCount;
+    private Integer maxFinalKeepCount;
+    private Integer forceDecisionThreshold;
 }

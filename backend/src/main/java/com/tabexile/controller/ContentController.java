@@ -47,11 +47,35 @@ public class ContentController {
         }
     }
     
+    @PostMapping("/{id}/final-keep")
+    public ApiResponse<ContentResponse> setFinalKeep(@PathVariable Long id) {
+        try {
+            Content content = contentService.setFinalKeep(id);
+            return ApiResponse.success("已标记为最终保留", contentService.toResponse(content));
+        } catch (IllegalArgumentException e) {
+            return ApiResponse.error(e.getMessage());
+        } catch (IllegalStateException e) {
+            return ApiResponse.error(e.getMessage());
+        }
+    }
+    
     @PostMapping("/{id}/exile")
     public ApiResponse<Void> exileContent(@PathVariable Long id) {
         try {
             contentService.exileContent(id, false);
             return ApiResponse.success("流放成功", null);
+        } catch (IllegalArgumentException e) {
+            return ApiResponse.error(e.getMessage());
+        } catch (IllegalStateException e) {
+            return ApiResponse.error(e.getMessage());
+        }
+    }
+    
+    @PostMapping("/batch-exile")
+    public ApiResponse<Void> batchExile(@RequestBody List<Long> contentIds) {
+        try {
+            contentService.exileMultipleContents(contentIds, false);
+            return ApiResponse.success("批量流放成功", null);
         } catch (IllegalArgumentException e) {
             return ApiResponse.error(e.getMessage());
         } catch (IllegalStateException e) {

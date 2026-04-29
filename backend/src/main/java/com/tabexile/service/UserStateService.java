@@ -2,7 +2,9 @@ package com.tabexile.service;
 
 import com.tabexile.config.AppProperties;
 import com.tabexile.dto.UserStateResponse;
+import com.tabexile.entity.Content;
 import com.tabexile.entity.UserState;
+import com.tabexile.repository.ContentRepository;
 import com.tabexile.repository.UserStateRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -13,6 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class UserStateService {
     
     private final UserStateRepository userStateRepository;
+    private final ContentRepository contentRepository;
     private final AppProperties appProperties;
     
     @Transactional
@@ -29,14 +32,24 @@ public class UserStateService {
     
     public UserStateResponse getUserStateResponse() {
         UserState state = getOrCreateUserState();
+        long activeContentCount = contentRepository.countByStatus(Content.ContentStatus.ACTIVE);
+        long finalKeepCount = contentRepository.countByStatusAndIsFinalKeepTrue(Content.ContentStatus.ACTIVE);
+        
         boolean isOverThreshold = state.getBurdenScore() >= state.getMaxBurdenScore();
         double percentage = (double) state.getBurdenScore() / state.getMaxBurdenScore() * 100;
+        
+        boolean needsForceDecision = isOverThreshold || activeContentCount >= appProperties.getForceDecisionThreshold();
         
         return UserStateResponse.builder()
                 .burdenScore(state.getBurdenScore())
                 .maxBurdenScore(state.getMaxBurdenScore())
                 .isOverThreshold(isOverThreshold)
                 .percentage(percentage)
+                .needsForceDecision(needsForceDecision)
+                .activeContentCount((int) activeContentCount)
+                .finalKeepCount((int) finalKeepCount)
+                .maxFinalKeepCount(appProperties.getMaxFinalKeepCount())
+                .forceDecisionThreshold(appProperties.getForceDecisionThreshold())
                 .build();
     }
     
@@ -58,5 +71,15 @@ public class UserStateService {
     public boolean canPerformAction() {
         UserState state = getOrCreateUserState();
         return state.getBurdenScore() < state.getMaxBurdenScore();
+    }
+    
+    public boolean canCreateContent() {
+        long activeContentCount = contentRepository.countByStatus(Content.ContentStatus.ACTIVE);
+        return canPerformAction() && activeContentCount < appProperties.getMaxContentCount();
+    }
+    
+    public boolean canSetFinalKeep() {
+        long finalKeepCount = contentRepository.countByStatusAndIsFinalKeepTrue(Content.ContentStatus.ACTIVE);
+        return finalKeepCount < appProperties.getMaxFinalKeepCount();
     }
 }

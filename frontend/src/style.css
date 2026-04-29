@@ -18,6 +18,9 @@
   --border-color: #e2e8f0;
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  --gold-color: #f59e0b;
+  --faded-opacity: 0.6;
+  --low-value-opacity: 0.4;
 }
 
 body {
@@ -40,11 +43,15 @@ body {
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all var(--animation-duration, 0.2s) ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
 }
 
 .btn:disabled {
@@ -70,6 +77,15 @@ body {
   background-color: var(--danger-hover);
 }
 
+.btn-gold {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: white;
+}
+
+.btn-gold:hover:not(:disabled) {
+  background: linear-gradient(135deg, #d97706, #b45309);
+}
+
 .btn-outline {
   background-color: transparent;
   border: 1px solid var(--border-color);
@@ -85,6 +101,11 @@ body {
   font-size: 13px;
 }
 
+.btn-lg {
+  padding: 14px 28px;
+  font-size: 16px;
+}
+
 .card {
   background-color: var(--card-bg);
   border-radius: 12px;
@@ -92,6 +113,11 @@ body {
   border: 1px solid var(--border-color);
   padding: 20px;
   margin-bottom: 16px;
+  transition: all var(--animation-duration, 0.3s) ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
 }
 
 .card-header {
@@ -123,7 +149,7 @@ body {
   border: 1px solid var(--border-color);
   border-radius: 8px;
   font-size: 14px;
-  transition: border-color 0.2s ease;
+  transition: border-color var(--animation-duration, 0.2s) ease;
 }
 
 .form-input:focus {
@@ -161,7 +187,7 @@ body {
   text-decoration: none;
   color: var(--text-secondary);
   font-weight: 500;
-  transition: all 0.2s ease;
+  transition: all var(--animation-duration, 0.2s) ease;
 }
 
 .nav-link:hover {
@@ -216,7 +242,7 @@ body {
 .burden-fill {
   height: 100%;
   background-color: var(--success-color);
-  transition: all 0.3s ease;
+  transition: all var(--animation-duration, 0.3s) ease;
 }
 
 .burden-fill.warning {
@@ -283,12 +309,99 @@ body {
   gap: 16px;
   color: var(--text-secondary);
   font-size: 13px;
+  flex-wrap: wrap;
 }
 
 .content-actions {
   display: flex;
   gap: 8px;
   margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.content-item {
+  transition: all var(--animation-duration, 0.3s) ease;
+}
+
+.content-item:hover {
+  transform: translateY(-2px);
+}
+
+.content-item.final-keep {
+  border: 2px solid var(--gold-color);
+  background: linear-gradient(135deg, #fffbeb, #ffffff);
+}
+
+.content-item.low-value {
+  opacity: var(--low-value-opacity);
+}
+
+.content-item.faded {
+  opacity: var(--faded-opacity);
+}
+
+.content-item.is-removing {
+  animation: fadeOut var(--animation-duration, 0.5s) ease forwards;
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    transform: translateX(20px);
+    height: 0;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+.value-score-bar {
+  width: 60px;
+  height: 4px;
+  background-color: var(--border-color);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.value-score-fill {
+  height: 100%;
+  transition: all var(--animation-duration, 0.3s) ease;
+}
+
+.value-score-fill.high {
+  background-color: var(--success-color);
+}
+
+.value-score-fill.medium {
+  background-color: var(--warning-color);
+}
+
+.value-score-fill.low {
+  background-color: var(--danger-color);
+}
+
+.final-keep-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  border: 1px solid #f59e0b;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #92400e;
+}
+
+.low-value-warning {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 4px;
+  font-size: 11px;
+  color: #991b1b;
 }
 
 .record-item {
@@ -339,7 +452,7 @@ body {
   border: 2px solid transparent;
   border-top-color: currentColor;
   border-radius: 50%;
-  animation: spin 0.8s linear infinite;
+  animation: spin var(--animation-duration, 0.8s) linear infinite;
 }
 
 @keyframes spin {
@@ -355,7 +468,7 @@ body {
   font-size: 14px;
   box-shadow: var(--shadow-md);
   z-index: 1000;
-  animation: slideIn 0.3s ease;
+  animation: slideIn var(--animation-duration, 0.3s) ease;
 }
 
 .toast.success {
@@ -365,6 +478,11 @@ body {
 
 .toast.error {
   background-color: var(--danger-color);
+  color: white;
+}
+
+.toast.warning {
+  background-color: var(--warning-color);
   color: white;
 }
 
@@ -384,4 +502,118 @@ body {
   font-weight: 600;
   margin-bottom: 16px;
   color: var(--text-primary);
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  animation: fadeIn var(--animation-duration, 0.3s) ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-content {
+  background-color: var(--card-bg);
+  border-radius: 16px;
+  padding: 32px;
+  max-width: 600px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  animation: slideUp var(--animation-duration, 0.3s) ease;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.modal-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.modal-subtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.checkbox-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: all var(--animation-duration, 0.2s) ease;
+}
+
+.checkbox-item:hover {
+  background-color: var(--bg-color);
+}
+
+.checkbox-item.selected {
+  border-color: var(--primary-color);
+  background-color: rgba(99, 102, 241, 0.05);
+}
+
+.checkbox-item input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  margin-top: 2px;
+}
+
+.checkbox-item label {
+  cursor: pointer;
+  flex: 1;
+}
+
+.checkbox-item .checkbox-text {
+  font-size: 14px;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.checkbox-item .checkbox-meta {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity var(--animation-duration, 0.3s) ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
 }

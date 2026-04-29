@@ -1,5 +1,13 @@
 <template>
-  <div class="app">
+  <div 
+    class="app" 
+    :class="{
+      'burden-level-1': burdenLevel >= 1,
+      'burden-level-2': burdenLevel >= 2,
+      'burden-level-3': burdenLevel >= 3
+    }"
+    :style="appStyle"
+  >
     <div class="container">
       <header class="header">
         <h1 class="header-title">标签流放地</h1>
@@ -20,16 +28,19 @@
                 {{ userState.burdenScore }} / {{ userState.maxBurdenScore }}
               </span>
               <span class="burden-label">负担值</span>
+              <span v-if="userState.finalKeepCount !== undefined" class="final-keep-count">
+                🌟 {{ userState.finalKeepCount }}/{{ userState.maxFinalKeepCount }}
+              </span>
             </div>
           </div>
         </div>
       </header>
 
-      <div v-if="userState?.isOverThreshold" class="burden-danger" style="margin-bottom: 20px;">
-        ⚠️ 负担值已达上限！无法创建新内容或执行保留操作。请先流放部分内容。
+      <div v-if="userState?.needsForceDecision" class="burden-danger" style="margin-bottom: 20px;">
+        ⚠️ {{ userState.isOverThreshold ? '负担值已达上限！' : '内容数量过多！' }}必须执行强制决策。
       </div>
       <div v-else-if="userState?.percentage >= 70" class="burden-warning" style="margin-bottom: 20px;">
-        ⚡ 负担值较高，请注意控制！
+        ⚡ 负担值较高，请注意控制！{{ userState.percentage >= 80 ? '操作将出现延迟...' : '' }}
       </div>
 
       <nav class="nav">
@@ -53,7 +64,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted, provide } from 'vue'
+import { ref, computed, onMounted, onUnmounted, provide } from 'vue'
 import { userStateApi } from './api'
 
 const userState = ref(null)
@@ -65,6 +76,28 @@ const toast = ref({
 
 let toastTimer = null
 let refreshInterval = null
+
+const burdenLevel = computed(() => {
+  if (!userState.value) return 0
+  const pct = userState.value.percentage
+  if (pct >= 90) return 3
+  if (pct >= 70) return 2
+  if (pct >= 50) return 1
+  return 0
+})
+
+const appStyle = computed(() => {
+  if (!userState.value) return {}
+  const pct = userState.value.percentage
+  const darkness = Math.min(0.4, pct / 250)
+  const animationSlowdown = 1 + pct / 100
+  
+  return {
+    '--burden-darkness': darkness,
+    '--animation-duration-multiplier': animationSlowdown,
+    '--action-delay': `${Math.min(800, pct * 5)}ms`
+  }
+})
 
 const showToast = (message, type = 'success') => {
   if (toastTimer) {
@@ -83,6 +116,8 @@ const showToast = (message, type = 'success') => {
 }
 
 provide('showToast', showToast)
+provide('userState', userState)
+provide('burdenLevel', burdenLevel)
 
 const fetchUserState = async () => {
   try {
@@ -114,9 +149,31 @@ onUnmounted(() => {
 .app {
   min-height: 100vh;
   padding-bottom: 40px;
+  transition: filter var(--transition-duration, 0.3s) ease,
+              background-color var(--transition-duration, 0.3s) ease;
+}
+
+.app.burden-level-1 {
+  filter: brightness(0.95) contrast(0.95);
+}
+
+.app.burden-level-2 {
+  filter: brightness(0.85) contrast(0.9);
+}
+
+.app.burden-level-3 {
+  filter: brightness(0.7) contrast(0.85);
 }
 
 .burden-value.danger {
   color: var(--danger-color);
+}
+
+.final-keep-count {
+  font-size: 12px;
+  color: var(--text-secondary);
+  padding: 2px 8px;
+  background-color: rgba(99, 102, 241, 0.1);
+  border-radius: 4px;
 }
 </style>

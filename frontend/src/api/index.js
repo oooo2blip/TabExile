@@ -12,7 +12,9 @@ export const contentApi = {
   create: (text) => api.post('/contents', { text }),
   getAll: () => api.get('/contents'),
   keep: (id) => api.post(`/contents/${id}/keep`),
-  exile: (id) => api.post(`/contents/${id}/exile`)
+  finalKeep: (id) => api.post(`/contents/${id}/final-keep`),
+  exile: (id) => api.post(`/contents/${id}/exile`),
+  batchExile: (ids) => api.post('/contents/batch-exile', ids)
 }
 
 export const exileRecordApi = {
